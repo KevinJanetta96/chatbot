@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finestcloud Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <aside class="sidebar hidden" id="appSidebar" aria-label="Chatliste">
+        <div class="brand">
+          <img src="assets/Logo.png" alt="Finestcloud" class="brand-logo" />
+          <span class="brand-name">Finestcloud Chatbot</span>
+        </div>
+
+        <!-- Sichtbar NACH Login -->
+        <div id="sidebarChats" class="sidebar-chats">
+          <div class="new-chat-wrap">
+            <button id="newChatBtn" class="btn btn-primary btn-new">+ Neuer Chat</button>
+          </div>
+          <nav id="chatList" class="chat-list" aria-live="polite"></nav>
+        </div>
+
+        <!-- Sichtbar VOR Login -->
+        <div id="sidebarLoginCta" class="login-cta hidden">
+          <h2 class="login-cta-title">Log in to Finestcloud</h2>
+          <p class="login-cta-text">Bitte melde dich an, um deine Chats zu sehen und fortzufahren.</p>
+          <button id="loginCtaBtn" class="btn btn-primary">Anmelden</button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div id="authBox" class="auth-box">
+            <div id="userInfo" class="user-info hidden"></div>
+            <button id="loginBtn" class="btn btn-primary">Anmelden</button>
+            <button id="logoutBtn" class="btn btn-ghost hidden">Abmelden</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="main-header hidden" id="mainHeader">
+          <h1 class="hero-title">Wie kann ich dir helfen?</h1>
+          <button id="themeToggle" class="btn" type="button" title="Theme umschalten" aria-label="Theme umschalten">🌗</button>
+        </header>
+
+        <!-- Sichtbar VOR Login: zentrierter Login-Callout -->
+        <section id="mainLoginCta" class="main-login-cta" aria-live="polite">
+          <div class="main-login-card">
+            <h2>Log in to Finestcloud</h2>
+            <p>Melde dich an, um deine Chats zu sehen und fortzufahren.</p>
+            <button id="loginMainBtn" class="btn btn-primary">Anmelden</button>
+          </div>
+        </section>
+
+        <!-- Sichtbar NACH Login: Chatverlauf -->
+        <section id="messages" class="messages hidden" aria-live="polite" aria-label="Chatverlauf"></section>
+
+        <footer class="composer hidden" id="composerBar">
+          <form id="composerForm" class="composer-form" autocomplete="off">
+            <div class="input-wrap">
+              <textarea id="promptInput" name="prompt" rows="1" placeholder="Stelle irgendeine Frage" spellcheck="true" aria-label="Nachricht eingeben"></textarea>
+              <button id="sendBtn" class="send-btn" type="submit" title="Senden" aria-label="Senden">
+                <span class="send-icon">➤</span>
+              </button>
+            </div>
+          </form>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Modal: Login -->
+    <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="modal-content">
+        <button id="loginCloseBtn" class="modal-close" aria-label="Schließen">×</button>
+        <h2 id="loginTitle" class="modal-title">Anmelden</h2>
+        <form id="loginForm" class="form" autocomplete="off">
+          <label class="field">
+            <span>E‑Mail</span>
+            <input id="loginEmail" type="email" inputmode="email" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>Passwort</span>
+            <input id="loginPassword" type="password" autocomplete="current-password" required />
+          </label>
+          <div id="loginError" class="form-error" aria-live="polite"></div>
+          <div class="form-actions">
+            <button id="loginSubmit" type="submit" class="btn btn-primary">Anmelden</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="env.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js" defer></script>
+  </body>
+  </html>
+
+
